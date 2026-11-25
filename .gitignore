@@ -1,0 +1,3 @@
+node_modules/
+# Users, sessions and everything written. Never commit it.
+data/

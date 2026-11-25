@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustWrite</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/literata-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<script type="module" src="/app.js"></script>
+</head>
+<body class="app">
+<header class="bar">
+  <button id="files-btn" class="link" type="button" aria-controls="drawer" aria-expanded="false">Files</button>
+  <span id="status" class="status" aria-live="polite"></span>
+  <button id="save-btn" class="link" type="button" title="Save (Ctrl+S)">Save</button>
+</header>
+<main id="page">
+  <textarea id="editor" class="editor" spellcheck="true" placeholder="Start writing…" aria-label="Your text"></textarea>
+</main>
+<aside id="drawer" class="drawer" hidden aria-label="Files">
+  <div class="drawer-head">
+    <h2>Files</h2>
+    <button id="close-btn" class="link" type="button">Close</button>
+  </div>
+  <button id="new-btn" class="link new" type="button">+ New file</button>
+  <ul id="file-list" class="files"></ul>
+  <div class="drawer-foot">
+    <button id="theme-btn" class="link" type="button">Dark mode</button>
+    <button id="logout-btn" class="link" type="button">Log out</button>
+  </div>
+</aside>
+</body>
+</html>

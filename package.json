@@ -1,0 +1,15 @@
+{
+  "name": "justwrite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A quiet place to write.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test",
+    "add-user": "node scripts/add-user.js"
+  }
+}
