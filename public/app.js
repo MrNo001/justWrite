@@ -181,11 +181,28 @@ $('logout-btn').addEventListener('click', () =>
   }),
 );
 
+let lastInput = 0;
 editor.addEventListener('input', () => {
+  lastInput = performance.now();
   document.body.classList.add('typing');
   refreshStatus();
 });
 document.addEventListener('pointermove', () => document.body.classList.remove('typing'));
+
+// The scrollbar shows only while you scroll, or when the pointer is at the
+// right edge so you can grab it. Typing that pushes the text up doesn't count.
+let scrollbarTimer;
+function showScrollbar() {
+  editor.classList.add('scrolling');
+  clearTimeout(scrollbarTimer);
+  scrollbarTimer = setTimeout(() => editor.classList.remove('scrolling'), 900);
+}
+editor.addEventListener('scroll', () => {
+  if (performance.now() - lastInput > 150) showScrollbar();
+}, { passive: true });
+editor.addEventListener('pointermove', (event) => {
+  if (event.clientX > editor.getBoundingClientRect().right - 24) showScrollbar();
+});
 
 window.addEventListener('keydown', (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {

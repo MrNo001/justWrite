@@ -89,10 +89,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 }
 main { flex: 1; min-height: 0; display: flex; justify-content: center; }
 .editor {
+  /* The textarea spans the whole window so its scrollbar sits at the far
+     right edge; the side padding keeps the text in a centered 74ch column. */
   width: 100%;
-  max-width: 70ch;
   height: 100%;
-  padding: 24px 16px 45vh;
+  padding: 24px max(16px, calc((100% - 74ch) / 2)) 45vh;
   border: 0;
   outline: none;
   resize: none;
@@ -102,7 +103,12 @@ main { flex: 1; min-height: 0; display: flex; justify-content: center; }
   font-family: var(--serif);
   font-size: 1.2rem;
   line-height: 1.75;
+  /* Thin and invisible until you scroll; app.js adds .scrolling. */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.4s;
 }
+.editor.scrolling { scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
 .editor::placeholder { color: var(--muted); }
 
 .drawer {
