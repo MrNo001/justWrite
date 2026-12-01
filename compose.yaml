@@ -1,0 +1,20 @@
+services:
+  write:
+    build: .
+    image: justwrite
+    restart: unless-stopped
+    # Only reachable from this machine: Caddy on the host proxies
+    # https://write.no001.here to 127.0.0.1:3000.
+    ports:
+      - "127.0.0.1:3000:3000"
+    # Users, sessions and files. Must exist and belong to uid 1000 before the
+    # first start, or Docker creates it as root and saving fails.
+    volumes:
+      - ./data:/data
+    # Same lockdown the systemd unit had: nothing writable but /data, no
+    # privileges, bounded memory and processes.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 100

@@ -11,6 +11,29 @@ npm run add-user -- <username>   # asks for a password; run again to change it
 npm start                        # http://127.0.0.1:3000
 ```
 
+## Run it in Docker
+
+```sh
+mkdir -p data                                        # first time only, as your own user (uid 1000)
+docker compose up -d --build                         # http://127.0.0.1:3000
+docker compose exec write node scripts/add-user.js <username>
+docker compose logs -f write
+```
+
+The container runs as uid 1000 and keeps everything in `./data`, mounted at
+`/data`. It only listens on `127.0.0.1:3000` on the host, so Caddy (or another
+reverse proxy) puts it on the internet. After a `git pull`, run
+`docker compose up -d --build` again to deploy the new version.
+
+Moving the server from `justwrite.service` to Docker (same port and data
+folder, so Caddy needs no change):
+
+```sh
+cd ~/justWrite && git pull
+sudo systemctl disable --now justwrite.service
+docker compose up -d --build
+```
+
 ## Using it
 
 - Opening the page loads the file you edited most recently.
